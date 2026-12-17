@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mufrodat Bahasa Arab</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4f3;--card:#fff;--ink:#12303a;--main:#0f6b6e;--gold:#f2b63d;--line:#cfe0de;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0d2027;--card:#15303a;--ink:#e8f3f1;--main:#4cc0bb;--line:#27505a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px Nunito,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:20px 14px 40px}
+h1{font:700 2.2rem/1.5 Amiri,serif;text-align:center;margin:0;color:var(--main)}
+p{text-align:center;margin:4px 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 14px}
+button{cursor:pointer;font-weight:700}
+button.on{background:var(--gold);border-color:var(--gold);color:#12303a}
+input{width:100%;margin-bottom:12px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.k{text-align:center;padding:14px 8px;font-weight:400}
+.k span{display:block;font-size:2.2rem}
+.ar{display:block;font:700 1.8rem/1.8 Amiri,serif;color:var(--main)}
+small{display:block;opacity:.75;font-style:italic}
+#quiz{text-align:center}
+#quiz .o{display:block;width:100%;margin:8px 0}
+.o.benar{background:#2e9e5b;color:#fff}.o.salah{background:#c94b4b;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<h1 lang="ar" dir="rtl">مُفْرَدَاتُ اللُّغَةِ الْعَرَبِيَّةِ</h1>
+<p>Ketuk kartu untuk mendengar pengucapannya.</p>
+<nav id="nav"></nav>
+<div id="belajar"><input id="cari" placeholder="Cari kata Arab atau Indonesia" aria-label="Cari kata"><div id="list"></div></div>
+<div id="quiz" hidden></div>
+</main>
+<script>
+const DATA={
+"Buah":"تُفَّاحٌ|tuffāḥ|apel|🍎;مَوْزٌ|mauz|pisang|🍌;بُرْتُقَالٌ|burtuqāl|jeruk|🍊;عِنَبٌ|'inab|anggur|🍇;بِطِّيخٌ|biṭṭīkh|semangka|🍉;شَمَّامٌ|syammām|melon|🍈;مَانْجُو|mānjū|mangga|🥭;أَنَانَاسٌ|anānās|nanas|🍍;فَرَاوِلَةٌ|farāwilah|stroberi|🍓;كَرَزٌ|karaz|ceri|🍒;خَوْخٌ|khaukh|persik|🍑;كُمَّثْرَى|kummatsrā|pir|🍐;لَيْمُونٌ|laimūn|lemon|🍋;جَوْزُ الْهِنْدِ|jauzul-hind|kelapa|🥥;كِيوِي|kīwī|kiwi|🥝;أَفُوكَادُو|afūkādū|alpukat|🥑;تَمْرٌ|tamr|kurma|🌴;رُمَّانٌ|rummān|delima|🔴;تِينٌ|tīn|buah tin|🟣;جَوَافَةٌ|jawāfah|jambu biji|🟢;مِشْمِشٌ|misymisy|aprikot|🟠;بَابَايَا|bābāyā|pepaya|🟠;رَامْبُوتَانُ|rāmbūtān|rambutan|🔴;دُورِيَانُ|dūriyān|durian|🟡;مَانْجُوسْتِينُ|mānjūstīn|manggis|🟣;سَفَرْجَلٌ|safarjal|quince|🍐;بَرْقُوقٌ|barqūq|plum|🟣;تُوتٌ|tūt|murbei|🫐;تُوتٌ أَزْرَقُ|tūt azraq|bluberi|🫐;تُوتُ الْعُلَّيْقِ|tūtul-'ullaiq|raspberi|🔴;تُوتٌ أَسْوَدُ|tūt aswad|blackberry|⚫;زَيْتُونٌ|zaitūn|zaitun|🫒;طَمَاطِمُ|ṭamāṭim|tomat|🍅;لَيْمُونٌ أَخْضَرُ|laimūn akhḍar|jeruk nipis|🍋;يُوسُفِيٌّ|yūsufī|jeruk mandarin|🍊;جَرِيبْ فْرُوت|jarīb frūt|jeruk bali merah|🍊;قِشْطَةٌ|qisyṭah|srikaya|🟢;تَمْرٌ هِنْدِيٌّ|tamr hindī|asam jawa|🟤;فَاكِهَةُ التِّنِّينِ|fākihatut-tinnīn|buah naga|🐉;فَاكِهَةُ النَّجْمَةِ|fākihatun-najmah|belimbing|⭐;فَاكِهَةُ الْعَاطِفَةِ|fākihatul-'āṭifah|markisa|🟣;لِيتْشِي|lītsyī|leci|⚪;لُونْجَانُ|lūnjān|kelengkeng|🟤;جَاكْ فْرُوت|jāk frūt|nangka|🟡;سَالَاكُ|sālāk|salak|🟤;كَاكَا|kākā|kesemek|🟠;قَصَبُ السُّكَّرِ|qaṣabus-sukkar|tebu|🎋;لَوْزٌ|lauz|badam|🌰;فُسْتُقٌ|fustuq|pistachio|🥜;جَوْزٌ|jauz|kenari|🌰",
+"Hewan":"قِطٌّ|qiṭṭ|kucing|🐈;كَلْبٌ|kalb|anjing|🐕;أَسَدٌ|asad|singa|🦁;نَمِرٌ|namir|harimau|🐅;فِيلٌ|fīl|gajah|🐘;جَمَلٌ|jamal|unta|🐪;حِصَانٌ|ḥiṣān|kuda|🐎;بَقَرَةٌ|baqarah|sapi|🐄;خَرُوفٌ|kharūf|domba|🐑;مَاعِزٌ|mā'iz|kambing|🐐;دَجَاجَةٌ|dajājah|ayam betina|🐔;بَطَّةٌ|baṭṭah|bebek|🦆;أَرْنَبٌ|arnab|kelinci|🐇;فَأْرٌ|fa'r|tikus|🐁;قِرْدٌ|qird|monyet|🐒;سَمَكٌ|samak|ikan|🐟;عُصْفُورٌ|'uṣfūr|burung pipit|🐦;نَحْلَةٌ|naḥlah|lebah|🐝;نَمْلَةٌ|namlah|semut|🐜;زَرَافَةٌ|zarāfah|jerapah|🦒;ذِئْبٌ|dzi'b|serigala|🐺;ثَعْلَبٌ|tsa'lab|rubah|🦊;دُبٌّ|dubb|beruang|🐻;غَزَالٌ|ghazāl|rusa|🦌;حِمَارٌ|ḥimār|keledai|🫏;بَغْلٌ|baghl|bagal|🐴;جَامُوسٌ|jāmūs|kerbau|🐃;دِيكٌ|dīk|ayam jantan|🐓;إِوَزَّةٌ|iwazzah|angsa|🦢;حَمَامَةٌ|ḥamāmah|merpati|🕊️;نَسْرٌ|nasr|elang|🦅;بُومَةٌ|būmah|burung hantu|🦉;بَبَّغَاءُ|babbaghā'|burung beo|🦜;طَاوُوسٌ|ṭāwūs|merak|🦚;غُرَابٌ|ghurāb|gagak|🐦‍⬛;نَعَامَةٌ|na'āmah|burung unta|🐦;ثُعْبَانٌ|tsu'bān|ular|🐍;تِمْسَاحٌ|timsāḥ|buaya|🐊;سُلَحْفَاةٌ|sulaḥfāh|kura-kura|🐢;ضِفْدَعٌ|ḍifda'|katak|🐸;حُوتٌ|ḥūt|paus|🐋;قِرْشٌ|qirsy|hiu|🦈;دُلْفِينٌ|dulfīn|lumba-lumba|🐬;أُخْطُبُوطٌ|ukhṭubūṭ|gurita|🐙;سَرَطَانٌ|saraṭān|kepiting|🦀;فَرَاشَةٌ|farāsyah|kupu-kupu|🦋;ذُبَابَةٌ|dzubābah|lalat|🪰;بَعُوضَةٌ|ba'ūḍah|nyamuk|🦟;عَنْكَبُوتٌ|'ankabūt|laba-laba|🕷️;عَقْرَبٌ|'aqrab|kalajengking|🦂",
+"Transportasi":"سَيَّارَةٌ|sayyārah|mobil|🚗;حَافِلَةٌ|ḥāfilah|bus|🚌;قِطَارٌ|qiṭār|kereta api|🚆;طَائِرَةٌ|ṭā'irah|pesawat|✈️;سَفِينَةٌ|safīnah|kapal|🚢;قَارِبٌ|qārib|perahu|🛶;دَرَّاجَةٌ|darrājah|sepeda|🚲;دَرَّاجَةٌ نَارِيَّةٌ|darrājah nāriyyah|sepeda motor|🏍️;شَاحِنَةٌ|syāḥinah|truk|🚚;سَيَّارَةُ الْأُجْرَةِ|sayyāratul-ujrah|taksi|🚕;سَيَّارَةُ الْإِسْعَافِ|sayyāratul-is'āf|ambulans|🚑;سَيَّارَةُ الْإِطْفَاءِ|sayyāratul-iṭfā'|pemadam kebakaran|🚒;سَيَّارَةُ الشُّرْطَةِ|sayyāratusy-syurṭah|mobil polisi|🚓;مِرْوَحِيَّةٌ|mirwaḥiyyah|helikopter|🚁;غَوَّاصَةٌ|ghawwāṣah|kapal selam|🛥️;صَارُوخٌ|ṣārūkh|roket|🚀;جَرَّارٌ|jarrār|traktor|🚜;عَرَبَةٌ|'arabah|gerobak|🛒;مِتْرُو|mitrū|kereta bawah tanah|🚇;مُنْطَادٌ|munṭād|balon udara|🎈;حَافِلَةٌ صَغِيرَةٌ|ḥāfilah ṣaghīrah|minibus|🚐;حَافِلَةُ الْمَدْرَسَةِ|ḥāfilatul-madrasah|bus sekolah|🚌;تِرَامٌ|tirām|trem|🚊;قِطَارٌ سَرِيعٌ|qiṭār sarī'|kereta cepat|🚄;قِطَارُ الْبَضَائِعِ|qiṭārul-baḍā'i'|kereta barang|🚂;قِطَارٌ مُعَلَّقٌ|qiṭār mu'allaq|monorel gantung|🚟;تِلِفِرِيكُ|tilifrīk|kereta gantung|🚠;عَبَّارَةٌ|'abbārah|feri|⛴️;يَخْتٌ|yakht|kapal pesiar kecil|🛥️;زَوْرَقٌ|zauraq|sampan|🚣;قَارِبٌ شِرَاعِيٌّ|qārib syirā'ī|perahu layar|⛵;قَارِبٌ سَرِيعٌ|qārib sarī'|perahu cepat|🚤;نَاقِلَةُ النَّفْطِ|nāqilatun-nafṭ|kapal tanker|🛢️;سَفِينَةُ الشَّحْنِ|safīnatusy-syaḥn|kapal kargo|🚢;حَامِلَةُ الطَّائِرَاتِ|ḥāmilatuṭ-ṭā'irāt|kapal induk|⚓;طَائِرَةٌ شِرَاعِيَّةٌ|ṭā'irah syirā'iyyah|pesawat layang|🪂;طَائِرَةٌ نَفَّاثَةٌ|ṭā'irah naffātsah|pesawat jet|🛩️;طَائِرَةٌ مُسَيَّرَةٌ|ṭā'irah musayyarah|drone|🛸;مَرْكَبَةٌ فَضَائِيَّةٌ|markabah faḍā'iyyah|pesawat antariksa|🛰️;مِظَلَّةُ الْهُبُوطِ|miẓallatul-hubūṭ|parasut|🪂;دَبَّابَةٌ|dabbābah|tank|🛡️;جَرَّافَةٌ|jarrāfah|buldoser|🚜;رَافِعَةٌ|rāfi'ah|derek|🏗️;حَفَّارَةٌ|ḥaffārah|ekskavator|🏗️;خَلَّاطَةُ الْإِسْمَنْتِ|khallāṭatul-ismant|truk molen|🚛;شَاحِنَةُ الْقُمَامَةِ|syāḥinatul-qumāmah|truk sampah|🚛;عَرَبَةُ الْأَطْفَالِ|'arabatul-aṭfāl|kereta bayi|👶;كُرْسِيٌّ مُتَحَرِّكٌ|kursī mutaḥarrik|kursi roda|🦽;زَلَّاجَةٌ|zallājah|kereta luncur|🛷;عَرَبَةُ الْحِصَانِ|'arabatul-ḥiṣān|delman|🐎",
+"Tempat umum":"مَسْجِدٌ|masjid|masjid|🕌;مَدْرَسَةٌ|madrasah|sekolah|🏫;جَامِعَةٌ|jāmi'ah|universitas|🎓;مَكْتَبَةٌ|maktabah|perpustakaan|📚;مُسْتَشْفَى|mustasyfā|rumah sakit|🏥;صَيْدَلِيَّةٌ|ṣaidaliyyah|apotek|💊;سُوقٌ|sūq|pasar|🧺;مَطْعَمٌ|maṭ'am|restoran|🍽️;مَقْهًى|maqhan|kafe|☕;فُنْدُقٌ|funduq|hotel|🏨;مَصْرِفٌ|maṣrif|bank|🏦;مَكْتَبُ الْبَرِيدِ|maktabul-barīd|kantor pos|📮;مَطَارٌ|maṭār|bandara|🛫;مَحَطَّةٌ|maḥaṭṭah|stasiun|🚉;مِينَاءٌ|mīnā'|pelabuhan|⚓;حَدِيقَةٌ|ḥadīqah|taman|🌳;مَلْعَبٌ|mal'ab|lapangan|🏟️;مَتْحَفٌ|matḥaf|museum|🏛️;مَرْكَزُ الشُّرْطَةِ|markazusy-syurṭah|kantor polisi|👮;مَخْبَزٌ|makhbaz|toko roti|🥖;مُصَلًّى|muṣallan|musala|🕌;كَنِيسَةٌ|kanīsah|gereja|⛪;مَعْبَدٌ|ma'bad|kuil|🛕;رَوْضَةُ الْأَطْفَالِ|rauḍatul-aṭfāl|taman kanak-kanak|🧸;مَعْهَدٌ|ma'had|pesantren|📖;مُخْتَبَرٌ|mukhtabar|laboratorium|🔬;مَقْصَفٌ|maqṣaf|kantin|🍱;عِيَادَةٌ|'iyādah|klinik|🩺;دُكَّانٌ|dukkān|toko|🏪;مَرْكَزٌ تِجَارِيٌّ|markaz tijārī|pusat perbelanjaan|🛍️;مَلْحَمَةٌ|malḥamah|toko daging|🥩;مَغْسَلَةٌ|maghsalah|penatu|🧺;صَالُونُ الْحِلَاقَةِ|ṣālūnul-ḥilāqah|pangkas rambut|💈;مَحَطَّةُ الْوَقُودِ|maḥaṭṭatul-waqūd|SPBU|⛽;مَوْقِفُ السَّيَّارَاتِ|mauqifus-sayyārāt|tempat parkir|🅿️;مَوْقِفُ الْحَافِلَاتِ|mauqiful-ḥāfilāt|halte bus|🚏;دَارُ السِّينَمَا|dārus-sīnamā|bioskop|🎬;مَسْرَحٌ|masraḥ|teater|🎭;حَدِيقَةُ الْحَيَوَانَاتِ|ḥadīqatul-ḥayawānāt|kebun binatang|🦁;مَسْبَحٌ|masbaḥ|kolam renang|🏊;شَاطِئٌ|syāṭi'|pantai|🏖️;مَيْدَانٌ|maidān|alun-alun|⛲;مَكْتَبٌ|maktab|kantor|🏢;مَصْنَعٌ|maṣna'|pabrik|🏭;مَزْرَعَةٌ|mazra'ah|ladang|🌾;مَحْكَمَةٌ|maḥkamah|pengadilan|⚖️;سِفَارَةٌ|sifārah|kedutaan|🏳️;مَقْبَرَةٌ|maqbarah|pemakaman|🪦;جِسْرٌ|jisr|jembatan|🌉;شَارِعٌ|syāri'|jalan raya|🛣️"};
+const $=id=>document.getElementById(id),K=Object.keys(DATA);
+const W=Object.fromEntries(K.map(k=>[k,DATA[k].split(';').map(x=>x.split('|'))]));
+const ALL=K.flatMap(k=>W[k]);
+const strip=s=>s.replace(/[\u064B-\u065F\u0670]/g,'').toLowerCase();
+const acak=a=>[...a].sort(()=>Math.random()-.5);
+let kat=K[0],soal,no,skor;
+function ucap(t){
+  if(!window.speechSynthesis){alert('Perangkat ini belum mendukung suara.');return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;speechSynthesis.speak(u);
+}
+function nav(aktif){
+  $('nav').innerHTML='';
+  [...K,'Kuis'].forEach(n=>{
+    const b=document.createElement('button');b.textContent=n;b.className=n===aktif?'on':'';
+    b.onclick=()=>{nav(n);$('belajar').hidden=n==='Kuis';$('quiz').hidden=n!=='Kuis';
+      if(n==='Kuis')mulai();else{kat=n;$('cari').value='';tampil()}};
+    $('nav').append(b);
+  });
+}
+function tampil(){
+  const q=strip($('cari').value.trim());
+  const data=q?ALL.filter(w=>strip(w[0]).includes(q)||w[2].includes(q)):W[kat];
+  $('list').innerHTML=data.length?'':'Kata tidak ditemukan. Coba kata lain.';
+  data.forEach(([a,l,i,e])=>{
+    const b=document.createElement('button');b.className='k';
+    b.innerHTML=`<span>${e}</span><b class="ar" lang="ar" dir="rtl">${a}</b><small>${l}</small>${i}`;
+    b.onclick=()=>ucap(a);$('list').append(b);
+  });
+}
+function mulai(){soal=acak(ALL).slice(0,10);no=0;skor=0;tanya()}
+function tanya(){
+  const z=$('quiz');
+  if(no===10){z.innerHTML=`<h2>Skor kamu: ${skor*10}</h2><p>${skor} dari 10 benar</p><button onclick="mulai()">Ulangi kuis</button>`;return}
+  const s=soal[no],opsi=acak([s,...acak(ALL.filter(w=>w!==s)).slice(0,3)]);
+  z.innerHTML=`<p>Soal ${no+1} dari 10. Apa arti kata ini?</p><b class="ar" lang="ar" dir="rtl">${s[0]}</b>`;
+  opsi.forEach(o=>{
+    const b=document.createElement('button');b.className='o';b.textContent=o[2];
+    b.onclick=()=>{
+      const semua=[...z.querySelectorAll('.o')];semua.forEach(x=>x.disabled=true);
+      if(o===s){skor++;b.classList.add('benar')}else{b.classList.add('salah');semua[opsi.indexOf(s)].classList.add('benar')}
+      setTimeout(()=>{no++;if(!z.hidden)tanya()},1200);
+    };
+    z.append(b);
+  });
+}
+$('cari').oninput=tampil;nav(kat);tampil();
+</script>
+</body>
+</html>
